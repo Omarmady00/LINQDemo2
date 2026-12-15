@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../LINQDemo3/LINQDemo3.csproj" Id="8d098d3a-d6a7-4d25-92b7-5e10c8faba0c" />
   <Project Path="LINQDemo2.csproj" />
 </Solution>

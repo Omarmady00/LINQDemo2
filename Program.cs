@@ -1,4 +1,6 @@
-﻿namespace LINQDemo2
+﻿using static D10.ListGenerators;
+
+namespace LINQDemo2
 {
     internal class Program
     {
@@ -6,6 +8,8 @@
 
         static void Main(string[] args)
         {
+
+
             #region  Implicitly Typed Local Variables
             //var x = 22.5;   
             //Console.WriteLine(x.GetType());
@@ -56,16 +60,105 @@
             #endregion
 
             #region LINQ
-            List<int> l1 = [ 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 ];
-            //var res = Enumerable.Where(l1, x => x > 50);
-            var res = l1.Where(x => x > 50);
-            foreach(var items in res)
+
+            #region Example 1 : Where
+
+            List<int> l1 = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+            ////var res = Enumerable.Where(l1, x => x > 50);
+            ////Flouent Sentax
+            //var res = l1.Where(x => x > 50);
+            //foreach (var items in res)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+            //Query Expression
+            //var res2 = from item in l1
+            //           where item > 50
+            //           select item;
+            //foreach(var items in res2)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+
+
+            //var res = ProductList.Where(e => e.UnitsInStock > 0);
+            //foreach (var items in res)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+            #endregion
+
+            #region Example 2 : Select
+
+            //Fluent Sentax
+            //var res = ProductList.Where(e => e.UnitsInStock > 0).Select(p => p.ProductName);
+            //var res = ProductList.Where(e => e.UnitsInStock > 0).Select(p => new { Name = p.ProductName, ID = p.ProductID });
+            //var res = ProductList.Where(a => a.UnitsInStock == 0).Select(a=>a);
+            //foreach (var items in res)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+
+
+            //Query Expression
+
+            //var res = from items in ProductList
+            //          where items.UnitsInStock == 0
+            //          select new{Name = items.ProductName, ID = items.ProductID};
+            //foreach(var items in res)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+
+            #endregion
+
+
+            #region Example 3 : OrderBy
+
+
+            //Fluent Sentax
+
+            //var res = ProductList.Where(e => e.UnitsInStock > 0)
+            //    .OrderBy(p => p.ProductName.Length)
+            //    .Select(a=> new { a.ProductName, a.UnitPrice});
+            //foreach (var items in res)
+            //{
+            //    Console.WriteLine(items);
+            //}
+
+
+            //Query Expression
+
+            //var res = from items in ProductList
+            //          where items.UnitsInStock >0
+            //          orderby items.UnitPrice descending , items.ProductName
+            //    select new {Name = items.ProductName, Price = items.UnitPrice };
+            #endregion
+
+            #region Example 4 : Where with Index
+
+            var res = ProductList
+                .Where((p, i) => p.UnitsInStock > 0 && i > 5)
+                .Select((p,i) => new {p.ProductName , Index = i});
+            foreach (var items in res)
             {
                 Console.WriteLine(items);
             }
 
+            #endregion
 
             #endregion
+
+
+
+
+
+
 
 
         }
